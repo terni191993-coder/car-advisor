@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>איתי אקרמן | ייעוץ וליווי ברכישת רכב</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Frank+Ruhl+Libre:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #0A5C47;
+    --green-mid: #0F6E56;
+    --green-light: #1D9E75;
+    --green-pale: #E1F5EE;
+    --gold: #D4A942;
+    --gold-light: #FAC775;
+    --off-white: #F7F5F0;
+    --dark: #141210;
+    --gray: #6B6860;
+    --border: rgba(10,92,71,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--off-white);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; right: 0; left: 0; z-index: 100;
+    background: rgba(247,245,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--green-dark);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    font-size: 14px; color: var(--gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green-dark); }
+
+  .nav-cta {
+    background: var(--green-dark); color: white;
+    padding: 8px 20px; border-radius: 6px;
+    font-size: 13px; font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--green-mid); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 100px 5% 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(29,158,117,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green-pale);
+    border: 1px solid rgba(15,110,86,0.2);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px; color: var(--green-dark); font-weight: 500;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--green-light);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  h1 {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: 20px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--green-dark);
+    position: relative;
+  }
+
+  h1 em::after {
+    content: '';
+    position: absolute;
+    bottom: 4px; right: 0; left: 0;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+
+  .hero-sub {
+    font-size: 17px; color: var(--gray);
+    line-height: 1.7;
+    margin-bottom: 32px;
+    max-width: 480px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--green-dark); color: white;
+    padding: 14px 28px; border-radius: 8px;
+    font-size: 15px; font-weight: 500;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--green-mid); transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent; color: var(--green-dark);
+    padding: 14px 28px; border-radius: 8px;
+    font-size: 15px; font-weight: 500;
+    text-decoration: none;
+    border: 1.5px solid var(--green-dark);
+    transition: background 0.2s;
+  }
+  .btn-secondary:hover { background: var(--green-pale); }
+
+  .hero-trust {
+    display: flex; gap: 24px; margin-top: 36px; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .trust-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--gray);
+  }
+
+  .trust-icon { color: var(--green-light); font-size: 16px; }
+
+  /* HERO CARD */
+  .hero-card {
+    background: white;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    padding: 32px;
+    box-shadow: 0 20px 60px rgba(10,92,71,0.08);
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .card-label {
+    font-size: 11px; font-weight: 500; color: var(--green-light);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .services-list { list-style: none; }
+  .services-list li {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .services-list li:last-child { border-bottom: none; }
+
+  .svc-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--green-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+
+  .svc-name { font-weight: 500; color: var(--dark); font-size: 14px; }
+  .svc-desc { font-size: 12px; color: var(--gray); margin-top: 2px; }
+
+  .card-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .integrity-badge {
+    background: var(--green-pale);
+    border-radius: 8px; padding: 10px 14px;
+    font-size: 12px; color: var(--green-dark);
+    line-height: 1.5; flex: 1;
+  }
+
+  /* SECTIONS */
+  section { padding: 80px 5%; }
+
+  .section-tag {
+    font-size: 11px; font-weight: 500; color: var(--green-light);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 12px; display: block;
+  }
+
+  h2 {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 900; line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 16px; color: var(--gray);
+    line-height: 1.7; max-width: 560px;
+    margin-bottom: 48px;
+  }
+
+  /* WHY */
+  .why-bg { background: white; }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 48px;
+  }
+
+  .why-card {
+    background: var(--off-white);
+    border-radius: 14px; padding: 24px;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .why-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(10,92,71,0.08); }
+
+  .why-num {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 42px; font-weight: 900;
+    color: var(--green-pale);
+    line-height: 1; margin-bottom: 12px;
+  }
+
+  .why-title { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+  .why-desc { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+  /* PRICING */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 900px;
+    margin: 48px auto 0;
+  }
+
+  .price-card {
+    border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--border);
+    background: white;
+    transition: transform 0.2s;
+  }
+  .price-card:hover { transform: translateY(-4px); }
+
+  .price-header {
+    padding: 24px 24px 16px;
+    background: var(--off-white);
+  }
+
+  .price-card.featured {
+    border: 2px solid var(--green-dark);
+  }
+  .price-card.featured .price-header {
+    background: var(--green-dark);
+  }
+  .price-card.featured .price-name { color: var(--green-pale); }
+  .price-card.featured .price-amount { color: #9FE1CB; }
+  .price-card.featured .price-per { color: rgba(225,245,238,0.7); }
+
+  .price-popular {
+    font-size: 10px; font-weight: 500;
+    background: var(--gold); color: white;
+    padding: 3px 10px; border-radius: 10px;
+    margin-bottom: 8px; display: inline-block;
+  }
+
+  .price-name { font-size: 14px; font-weight: 500; color: var(--dark); }
+  .price-amount {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 32px; font-weight: 900;
+    color: var(--green-dark); margin-top: 6px;
+    line-height: 1;
+  }
+  .price-per { font-size: 12px; color: var(--gray); margin-top: 2px; }
+
+  .price-body { padding: 16px 24px 24px; }
+  .price-item {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 13px; color: var(--gray);
+    padding: 6px 0; line-height: 1.4;
+  }
+  .price-check { color: var(--green-light); flex-shrink: 0; margin-top: 1px; }
+
+  .price-cta {
+    display: block; text-align: center;
+    margin: 16px 24px 0;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 13px; font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .price-cta-outline {
+    border: 1px solid var(--green-dark);
+    color: var(--green-dark);
+  }
+  .price-cta-outline:hover { background: var(--green-pale); }
+
+  .price-cta-solid {
+    background: var(--green-dark); color: white;
+  }
+  .price-cta-solid:hover { background: var(--green-mid); }
+
+  /* TESTIMONIALS */
+  .testimonials-bg { background: var(--green-dark); }
+  .testimonials-bg h2 { color: white; }
+  .testimonials-bg .section-tag { color: var(--gold-light); }
+  .testimonials-bg .section-sub { color: rgba(255,255,255,0.65); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px; margin-top: 48px;
+  }
+
+  .testimonial {
+    background: rgba(255,255,255,0.07);
+    border-radius: 14px; padding: 24px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .testimonial-stars { color: var(--gold); font-size: 14px; margin-bottom: 12px; }
+  .testimonial-text { font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.7; margin-bottom: 16px; }
+  .testimonial-name { font-size: 12px; color: rgba(255,255,255,0.5); }
+  .testimonial-saving {
+    display: inline-block;
+    background: rgba(29,158,117,0.25);
+    color: #9FE1CB;
+    font-size: 12px; font-weight: 500;
+    padding: 3px 10px; border-radius: 8px;
+    margin-top: 10px;
+  }
+
+  /* CTA SECTION */
+  .cta-section {
+    background: var(--off-white);
+    text-align: center;
+    padding: 100px 5%;
+  }
+
+  .cta-box {
+    background: white;
+    border-radius: 24px;
+    padding: 60px 40px;
+    max-width: 600px;
+    margin: 0 auto;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 60px rgba(10,92,71,0.06);
+  }
+
+  .cta-box h2 { margin-bottom: 12px; }
+  .cta-box p { font-size: 16px; color: var(--gray); margin-bottom: 32px; line-height: 1.6; }
+
+  .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  .integrity-line {
+    margin-top: 20px;
+    font-size: 12px; color: var(--gray);
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+
+  .integrity-line::before, .integrity-line::after {
+    content: '';
+    height: 1px; width: 40px;
+    background: var(--border);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    padding: 40px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+  }
+
+  .footer-logo {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 18px; font-weight: 700;
+    color: white;
+  }
+
+  .footer-text { font-size: 13px; color: rgba(255,255,255,0.35); }
+
+  .footer-links { display: flex; gap: 16px; }
+  .footer-links a { font-size: 13px; color: rgba(255,255,255,0.4); text-decoration: none; }
+  .footer-links a:hover { color: var(--green-pale); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding-top: 90px; }
+    .hero-card { display: none; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    footer { flex-direction: column; text-align: center; }
+  }
+
+  @media (max-width: 480px) {
+    .why-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">איתי אקרמן | ייעוץ רכב</div>
+  <ul class="nav-links">
+    <li><a href="#why">למה אני</a></li>
+    <li><a href="#services">שירותים</a></li>
+    <li><a href="#pricing">מחירים</a></li>
+    <li><a href="#contact">צור קשר</a></li>
+  </ul>
+  <a href="https://wa.me/972523565301" class="nav-cta">דברו איתי ↗</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">קצין בטיחות בתעבורה | ייעוץ וליווי מקצועי</div>
+    <h1>קונים רכב?<br>קודם <em>מתייעצים</em></h1>
+    <p class="hero-sub">
+      איתי אקרמן – יועץ ומלווה ברכישת רכב. חדש, יד שנייה, ליסינג.
+      מי שמבין רכבים מבפנים – יודע בדיוק מה לבקש ואיך.
+    </p>
+    <div class="hero-btns">
+      <a href="https://wa.me/972523565301" class="btn-primary">שלח הודעה בוואטסאפ ↗</a>
+      <a href="#services" class="btn-secondary">מה אני מציע</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><span class="trust-icon">✓</span> אזור הצפון</div>
+      <div class="trust-item"><span class="trust-icon">✓</span> ייעוץ מרחוק לכל הארץ</div>
+      <div class="trust-item"><span class="trust-icon">✓</span> עברית ורוסית</div>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <div class="card-label">השירותים שלי</div>
+    <ul class="services-list">
+      <li>
+        <div class="svc-icon">🚗</div>
+        <div>
+          <div class="svc-name">רכב חדש</div>
+          <div class="svc-desc">השוואת הצעות, ניהול מו"מ, ליווי פיזי אצל סוחר</div>
+        </div>
+      </li>
+      <li>
+        <div class="svc-icon">🔍</div>
+        <div>
+          <div class="svc-name">יד שנייה</div>
+          <div class="svc-desc">בדיקה פיזית, היסטוריה, זיהוי דגלים אדומים</div>
+        </div>
+      </li>
+      <li>
+        <div class="svc-icon">📄</div>
+        <div>
+          <div class="svc-name">ליסינג</div>
+          <div class="svc-desc">קשרים ישירים עם חברות – מחיר שלא תקבל לבד</div>
+        </div>
+      </li>
+      <li>
+        <div class="svc-icon">🛡️</div>
+        <div>
+          <div class="svc-name">ליווי שוטף – מנוי חודשי</div>
+          <div class="svc-desc">שאלות תקלות, ביטוח, ייעוץ שוטף – ניתן לביטול בכל עת</div>
+        </div>
+      </li>
+    </ul>
+  
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why-bg fade-in" id="why">
+  <span class="section-tag">למה אני</span>
+  <h2>הניסיון שעושה את ההבדל</h2>
+  <p class="section-sub">לא "מי שמכיר סוחר" – אלא מומחה שמבין את הרכב, את החוזה, ואת מה שלא אומרים לך.</p>
+  <div class="why-grid">
+    <div class="why-card fade-in">
+      <div class="why-num">01</div>
+      <div class="why-title">קצין בטיחות בתעבורה</div>
+      <div class="why-desc">מבין מערכות רכב מודרניות, ADAS, היברידי וחשמלי – מבפנים.</div>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-num">02</div>
+      <div class="why-title">ניסיון בצי רכב</div>
+      <div class="why-desc">שנים של עבודה עם חברות ליסינג ומנהלי צי – יודע איפה יש גמישות.</div>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-num">03</div>
+      <div class="why-title">ללא ניגוד עניינים</div>
+      <div class="why-desc">הנאמנות שלי אליך בלבד – לא לסוחר, לא לחברת הליסינג.</div>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-num">04</div>
+      <div class="why-title">ניסיון שנים במוסכים</div>
+      <div class="why-desc">יועץ שירות ומנהל שירות לשעבר – מכיר את עולם המוסכים מבפנים. יודע מה שואלים, מה לא שואלים, ואיך התהליך עובד באמת.</div>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-num">05</div>
+      <div class="why-title">דו-לשוני</div>
+      <div class="why-desc">שירות מלא בעברית וברוסית. קהל דובר רוסית – בבית לגמרי.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="fade-in">
+  <span class="section-tag">מחירים</span>
+  <h2>ברור, שקוף, ללא הפתעות</h2>
+  <p class="section-sub">שלוש שכבות שירות – בחר מה מתאים לך. כולם כוללים מענה אישי.</p>
+  <div class="pricing-grid">
+
+    <div class="price-card">
+      <div class="price-header">
+        <div class="price-name">ייעוץ חד-פעמי</div>
+        <div class="price-amount">200–350 ₪</div>
+        <div class="price-per">לשעה</div>
+      </div>
+      <div class="price-body">
+        <div class="price-item"><span class="price-check">✓</span> שאלה ספציפית</div>
+        <div class="price-item"><span class="price-check">✓</span> בדיקת הצעת מחיר</div>
+        <div class="price-item"><span class="price-check">✓</span> ייעוץ בטלפון / זום</div>
+        <div class="price-item"><span class="price-check">✓</span> תשובה תוך 24 שעות</div>
+      </div>
+      <a href="https://wa.me/972523565301" class="price-cta price-cta-outline">צור קשר</a>
+    </div>
+
+    <div class="price-card featured">
+      <div class="price-header">
+        <div class="price-popular">הכי פופולרי</div>
+        <div class="price-name">ליווי רכישה מלא</div>
+        <div class="price-amount">800–2,000 ₪</div>
+        <div class="price-per">לעסקה</div>
+      </div>
+      <div class="price-body">
+        <div class="price-item"><span class="price-check">✓</span> אפיון צרכים מלא</div>
+        <div class="price-item"><span class="price-check">✓</span> השוואת הצעות</div>
+        <div class="price-item"><span class="price-check">✓</span> ניהול מו"מ</div>
+        <div class="price-item"><span class="price-check">✓</span> בדיקת חוזה</div>
+        <div class="price-item"><span class="price-check">✓</span> ליווי פיזי אצל סוחר</div>
+        <div class="price-item"><span class="price-check">✓</span> ליסינג – תנאים מועדפים</div>
+      </div>
+      <a href="https://wa.me/972523565301" class="price-cta price-cta-solid">התחל עכשיו</a>
+    </div>
+
+    <div class="price-card">
+      <div class="price-header" style="background: #FAEEDA;">
+        <div class="price-name" style="color:#412402;">ליווי שוטף</div>
+        <div class="price-amount" style="color:#633806;">49–99 ₪</div>
+        <div class="price-per" style="color:#854F0B;">לחודש · ביטול בכל עת</div>
+      </div>
+      <div class="price-body">
+        <div class="price-item"><span class="price-check">✓</span> עד 3 שאלות בחודש</div>
+        <div class="price-item"><span class="price-check">✓</span> תקלות ונורות אזהרה</div>
+        <div class="price-item"><span class="price-check">✓</span> ביטוח וחידושים</div>
+        <div class="price-item"><span class="price-check">✓</span> מתי למכור / להחליף</div>
+        <div class="price-item"><span class="price-check">✓</span> תזכורות טיפול תקופתי</div>
+      </div>
+      <a href="https://wa.me/972523565301" class="price-cta price-cta-outline">הצטרף למנוי</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-bg fade-in">
+  <span class="section-tag">לקוחות מספרים</span>
+  <h2>מה אומרים עלי</h2>
+  <p class="section-sub">תוצאות אמיתיות מלקוחות שליוויתי – מהצפון ומכל הארץ.</p>
+  <div class="testimonials-grid">
+    <div class="testimonial fade-in">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">
+        "רצינו לקנות רכב יד שנייה ולא ידענו מאיפה להתחיל. איתי ביקר איתנו אצל הסוחר, זיהה בעיות שלא ראינו בעין, וחסך לנו כסף ועצבים."
+      </p>
+      <div class="testimonial-name">מ.ר. – קריית ים</div>
+      <div class="testimonial-saving">חסכון משוער: 6,000 ₪</div>
+    </div>
+    <div class="testimonial fade-in">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">
+        "Обратились к Итаю за консультацией по лизингу. Благодаря его связям и знанию рынка получили условия значительно лучше, чем нам предлагали напрямую."
+      </p>
+      <div class="testimonial-name">А.К. – Хайфа</div>
+      <div class="testimonial-saving">חסכון משוער: ₪4,800</div>
+    </div>
+    <div class="testimonial fade-in">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">
+        "חברה שלנו קנתה 4 רכבים בלי ייעוץ ושילמה יותר מדי. עם איתי – ההצעה השנייה הייתה אחרת לגמרי. מעכשיו הוא הראשון שאנחנו מתקשרים אליו."
+      </p>
+      <div class="testimonial-name">ד.ל. – מנהל צי, חברה בצפון</div>
+      <div class="testimonial-saving">חסכון ב-4 רכבים: ~22,000 ₪</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section fade-in" id="contact">
+  <div class="cta-box">
+    <span class="section-tag" style="display:block; text-align:center;">דברו איתי</span>
+    <h2>מתחילים בהודעה אחת</h2>
+    <p>ספר לי מה אתה מחפש – אענה תוך דקות.<br>השיחה הראשונה ללא עלות.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/972523565301" class="btn-primary">וואטסאפ ↗</a>
+    </div>
+    <p style="margin-top: 16px; font-size: 15px; color: var(--gray);">📞 052-356-5301</p>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">איתי אקרמן | ייעוץ וליווי ברכישת רכב</div>
+  <div class="footer-text">אזור הצפון | עברית ורוסית | © 2025</div>
+  <div class="footer-links">
+    <a href="#">אינסטגרם</a>
+    <a href="https://wa.me/972523565301">וואטסאפ</a>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
